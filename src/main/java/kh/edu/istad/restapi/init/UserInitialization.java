@@ -23,21 +23,21 @@ public class UserInitialization {
         user1.setUsername("@alex.sanford11");
         user1.setRole("Software Developer");
         user1.setPassword("!@#5678");
-        user1.setActive(true);
+        user1.setIsActive(Boolean.TRUE);
 
         User user2 = new User();
         user2.setName("Panha");
         user2.setUsername("@keo11panha");
         user2.setRole("Administrator");
         user2.setPassword("!@#Nha123");
-        user2.setActive(true);
+        user2.setIsActive(Boolean.TRUE);
 
         User user3 = new User();
         user3.setName("Phearak");
         user3.setUsername("@rakzz");
         user3.setRole("Customer");
         user3.setPassword("1234rakzz");
-        user3.setActive(true);
+        user3.setIsActive(Boolean.TRUE);
 
         // 2. Start saving user in database
         if (userRepository.count() == 0) {

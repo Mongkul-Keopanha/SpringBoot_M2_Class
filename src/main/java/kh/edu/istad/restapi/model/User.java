@@ -23,7 +23,7 @@ public class User {
     @Column(nullable = false)
     private String role;
     @Column(nullable = false)
-    private boolean isActive;
+    private Boolean isActive;
 
     @OneToOne(mappedBy = "user")
     private Customer customer;

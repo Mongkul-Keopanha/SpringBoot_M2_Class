@@ -1,6 +1,7 @@
 package kh.edu.istad.restapi.controller;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
+import kh.edu.istad.restapi.dto.UpdateUserRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.service.UserService;
@@ -19,14 +20,6 @@ import java.util.UUID;
 public class UserController {
     private final UserService userService;
 
-    @GetMapping("paging")
-    public Page<UserResponse> getAllUserWithPaging(
-            @RequestParam(defaultValue = "0") int pageNumber,
-            @RequestParam(defaultValue = "25") int pageSize
-    ){
-        return userService.getAllUserWithPaging(pageNumber, pageSize);
-    }
-
     @GetMapping
     public List<UserResponse> getAll() {
         return userService.getAll();
@@ -39,7 +32,7 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User createUser(
+    public UserResponse createUser(
             @RequestBody CreateUserRequest createRequest)
     {
        return userService.create( createRequest);
@@ -50,6 +43,22 @@ public class UserController {
     public String deleteUser(@PathVariable UUID id) {
         userService.deleteById(id);
         return "User ID: "+ id +" is successfully deleted.";
+    }
+
+    @GetMapping("paging")
+    public Page<UserResponse> getAllUserWithPaging(
+            @RequestParam(defaultValue = "0") int pageNumber,
+            @RequestParam(defaultValue = "25") int pageSize
+    ){
+        return userService.getAllUserWithPaging(pageNumber, pageSize);
+    }
+
+    @PatchMapping("{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UpdateUserRequest request
+    ) {
+        return userService.updateById(id, request);
     }
 
 }

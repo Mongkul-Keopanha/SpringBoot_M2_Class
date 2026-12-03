@@ -1,6 +1,7 @@
 package kh.edu.istad.restapi.service.Impl;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
+import kh.edu.istad.restapi.dto.UpdateUserRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.mapper.UserMapper;
 import kh.edu.istad.restapi.model.User;
@@ -48,12 +49,23 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User create(CreateUserRequest request) {
+    public UserResponse create(CreateUserRequest request) {
         User user = new User();
         user.setName(request.name());
         user.setUsername(request.username());
         user.setPassword(request.password());
         return null;
+    }
+
+    public UserResponse updateById(UUID id, UpdateUserRequest request) {
+        User updateUser = userRepository.findById(id).orElseThrow( () -> new ResponseStatusException(HttpStatus.NOT_FOUND,"User not Found"));
+
+        updateUser.setName(request.name());
+        updateUser.setIsActive(request.isActive());
+
+        userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updateUser);
     }
 
     @Override
